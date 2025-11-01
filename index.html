@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lux Tools — فروشگاه ابزار لوکس (نقره‌ای و قرمز)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* RESET */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    background:#2a2a2a; color:#e0e0e0; -webkit-font-smoothing:antialiased;
+    line-height:1.45; padding-bottom:120px;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* THEME */
+  :root{
+    --bg:#2a2a2a; --card:#3a3a3a; --muted:#b0b0b0;
+    --accent:#d32f2f; --accent-2:#b71c1c; --glass:rgba(255,255,255,0.02);
+    --danger:#ff6b6b; --success:#4dd38b;
+  }
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg, rgba(42,42,42,0.95), rgba(42,42,42,0.85));border-bottom:1px solid rgba(255,255,255,0.03)}
+  .container{max-width:1200px;margin:0 auto;padding:18px}
+  .nav{display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#4a4a4a,#5a5a5a);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);
+    box-shadow:0 6px 20px rgba(0,0,0,0.45) inset;
+    font-family:'Orbitron',sans-serif;
+  }
+  .brand h1{font-size:16px;letter-spacing:0.6px;font-weight:700}
+  .search{flex:1;max-width:640px;margin:0 18px;position:relative}
+  .search input{
+    width:100%;padding:12px 42px 12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+    background:var(--card);color:inherit;outline:none;font-size:14px;
+  }
+  .search .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:0.9}
+  .nav-actions{display:flex;gap:12px;align-items:center}
+  .icon-btn{background:transparent;border:0;padding:8px;border-radius:8px;cursor:pointer;color:var(--muted)}
+  .cart-badge{background:var(--accent);color:#f5f5f5;padding:4px 8px;border-radius:10px;font-weight:700;margin-left:6px;font-size:13px}
+
+  /* LAYOUT */
+  .layout{max-width:1200px;margin:28px auto;display:grid;grid-template-columns:280px 1fr;gap:20px;padding:0 18px}
+  .sidebar{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+  .filter-group{margin-bottom:14px}
+  .filter-group h4{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.02);font-size:13px;color:#f0f0f0}
+  .chip.active{background:var(--accent);color:#f5f5f5;border-color:rgba(255,255,255,0.02)}
+  input[type="range"]{width:100%}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px;transition:transform .18s ease, box-shadow .18s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.5)}
+  .thumb{height:160px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#2a2a2a,#3a3a3a)}
+  .thumb img{max-width:100%;max-height:100%;object-fit:contain;transition:all .25s ease}
+  .title{font-weight:700;font-size:15px;color:#f0f0f0}
+  .meta{color:var(--muted);font-size:13px}
+  .price{font-weight:800;color:var(--accent);font-size:16px}
+  .card .actions{display:flex;gap:8px;margin-top:auto}
+  .btn{padding:8px 10px;border-radius:8px;border:0;background:var(--glass);cursor:pointer;color:inherit}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#f5f5f5;font-weight:700}
+  .low-stock{color:var(--danger);font-size:13px;font-weight:700}
+
+  /* MODAL */
+  .modal{position:fixed;inset:0;background:rgba(10,10,10,0.6);display:flex;align-items:center;justify-content:center;padding:18px;z-index:80;display:none}
+  .modal .panel{background:#2a2a2a;padding:18px;border-radius:12px;max-width:920px;width:100;border:1px solid rgba(255,255,255,0.04)}
+  .modal .close{float:left;background:transparent;border:0;color:var(--muted);cursor:pointer}
+
+  /* ADMIN */
+  .admin{background:#1a1a1a;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+  .admin h3{color:var(--accent);margin-bottom:12px;font-family:'Orbitron',sans-serif}
+  .table{width:100%;border-collapse:collapse}
+  .table th,.table td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.02);font-size:13px;text-align:right}
+  .row-actions{display:flex;gap:8px;justify-content:flex-end}
+
+  /* FOOTER */
+  footer{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg, rgba(26,26,26,0.95), rgba(26,26,26,0.98));padding:12px;border-top:1px solid rgba(255,255,255,0.02)}
+  .foot-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:6px 18px}
+
+  /* CART DRAWER */
+  .cart-drawer{position:fixed;top:0;bottom:0;left:0;width:420px;background:#2a2a2a;padding:18px;border-right:1px solid rgba(255,255,255,0.03);box-shadow:10px 0 40px rgba(0,0,0,0.6);z-index:100;transform:translateX(-110%);transition:transform .28s ease}
+  .cart-drawer.open{transform:translateX(0)}
+  .cart-drawer h3{color:var(--accent);margin-bottom:12px}
+  .cart-items{max-height:60vh;overflow:auto;margin-bottom:12px}
+  .cart-item{display:flex;gap:10px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);margin-bottom:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+  .cart-item img{width:80px;height:60px;object-fit:cover;border-radius:6px}
+  .cart-item .info{flex:1;text-align:right}
+  .qty-controls{display:flex;gap:6px;align-items:center}
+
+  .summary{background:rgba(255,255,255,0.01);padding:12px;border-radius:10px}
+  .muted{color:var(--muted);font-size:13px}
+
+  /* CHAT */
+  .chat{position:fixed;bottom:90px;left:18px;background:linear-gradient(180deg,#2a2a2a,#1a1a1a);border-radius:12px;padding:10px;border:1px solid rgba(255,255,255,0.03);width:320px;box-shadow:0 10px 30px rgba(0,0,0,0.6);display:flex;flex-direction:column;gap:8px;z-index:90}
+  .chat-toggle{position:fixed;bottom:18px;left:18px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#f5f5f5;padding:12px;border-radius:999px;border:0;cursor:pointer;z-index:91}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr; padding:0 12px}
+    .sidebar{order:2}
+    .cart-drawer{width:100%}
+  }
+</style>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+<nav><a href="admin.html">پنل مدیریت ابزارها</a></nav>
+
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo">LT</div>
+      <div>
+        <h1 style="font-family:'Orbitron',sans-serif">Lux Tools</h1>
+        <div style="font-size:12px;color:var(--muted)">Professional & Premium Tools</div>
+      </div>
+    </div>
+
+    <div class="search" aria-label="search">
+      <input id="searchInput" placeholder="جستجوی سریع محصولات، مدل یا برند..." />
+      <div class="icon">🔍</div>
+      <div id="searchSuggestions" style="position:absolute;right:0;left:0;top:46px;background:#2a2a2a;border-radius:8px;padding:8px;display:none;z-index:70"></div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="adminToggle" title="پنل ادمین"><a href="admin.html">مدیریت</a></button>
+      <button class="icon-btn" id="cartBtn" title="سبد خرید">🛒 <span id="cartCount" class="cart-badge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="filter-group">
+      <h4>فیلترها</h4>
+      <div style="margin-bottom:8px">
+        <label class="pill muted">قیمت: <span id="priceVal">0 - 2,000,000</span></label>
+        <input id="priceRange" type="range" min="0" max="2000" value="2000" />
+      </div>
+      <div class="filter-group">
+        <h4>نوع / قدرت</h4>
+        <div class="chips" id="typeChips"></div>
+      </div>
+      <div class="filter-group">
+        <h4>رنگ</h4>
+        <div class="chips" id="colorChips"></div>
+      </div>
+      <div style="margin-top:14px">
+        <button id="clearFilters" class="btn">پاک کردن فیلترها</button>
+      </div>
+    </div>
+  </aside>
+
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="color:var(--accent);font-family:'Orbitron',sans-serif">محصولات ویژه</h2>
+      <div style="color:var(--muted);font-size:13px">تعداد: <span id="productCount">0</span></div>
+    </div>
+    <div class="grid" id="productGrid" aria-live="polite"></div>
+  </section>
+</main>
+
+<!-- Product Modal -->
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="panel">
+    <button class="close" id="closeModal">✕</button>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <div id="modalImage" style="border-radius:10px;overflow:hidden;height:360px;background:#1a1a1a;display:flex;align-items:center;justify-content:center"></div>
+        <div style="display:flex;gap:8px;margin-top:8px" id="modalThumbs"></div>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <h3 id="modalTitle" style="font-size:20px;margin-bottom:8px"></h3>
+        <div id="modalMeta" class="meta" style="margin-bottom:10px"></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+          <div style="font-weight:700;color:var(--accent)" id="modalPrice"></div>
+          <div class="low-stock" id="modalStock"></div>
+        </div>
+
+        <div style="margin-bottom:10px">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:6px">انتخاب رنگ</div>
+          <div id="modalColors" style="display:flex;gap:8px"></div>
+        </div>
+
+        <div style="margin-bottom:10px">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:6px">انتخاب مدل/قدرت</div>
+          <div id="modalSizes" style="display:flex;gap:8px"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+          <button class="btn primary" id="addToCartBtn">افزودن به سبد</button>
+          <input id="qtyInput" type="number" value="1" min="1" style="width:80px;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+        </div>
+
+        <div style="font-size:13px;color:var(--muted)">
+          <strong>توضیحات فنی:</strong>
+          <p id="modalDesc" style="margin-top:6px;color:var(--muted)"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel (inline / same project) -->
+<div style="max-width:1200px;margin:18px auto;padding:0 18px;display:none" id="adminPanelWrapper">
+  <div class="admin">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>پنل ادمین — مدیریت محصولات</h3>
+      <div>
+        <button id="adminAdd" class="btn">افزودن محصول</button>
+        <button id="adminClose" class="btn">بستن پنل</button>
+      </div>
+    </div>
+
+    <table class="table" style="width:100%;margin-top:12px">
+      <thead><tr><th>عنوان</th><th>SKU</th><th>قیمت</th><th>موجودی</th><th>عملیات</th></tr></thead>
+      <tbody id="adminTableBody"></tbody>
+    </table>
+
+    <div id="adminForm" style="margin-top:12px;display:none">
+      <h4 style="color:var(--muted);margin-bottom:8px">فرم محصول</h4>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="pTitle" placeholder="عنوان" style="padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+        <input id="pSKU" placeholder="SKU" style="padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+        <input id="pPrice" placeholder="قیمت (تومان)" type="number" style="padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+        <input id="pStock" placeholder="موجودی" type="number" style="padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+        <input id="pColors" placeholder="رنگ‌ها (کامای جدا، hex یا نام)" style="padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+        <input id="pSizes" placeholder="مدل/قدرت (کامای جدا)" style="padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+        <button id="saveProduct" class="btn primary">ذخیره</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3>سبد خرید</h3>
+    <button class="btn" id="closeCart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="summary">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div class="muted">جمع کالاها</div><div id="subtotal">0 تومان</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div class="muted">مالیات (9%)</div><div id="tax">0 تومان</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="muted">هزینه ارسال (تخمینی)</div><div id="shipping">0 تومان</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:12px">
+      <div>جمع کل</div><div id="total">0 تومان</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button id="checkoutNow" class="btn primary" style="flex:1">پرداخت</button>
+      <button id="clearCart" class="btn" style="width:130px">پاک کردن</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chat -->
+<div class="chat" id="chatWidget" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div style="font-weight:700;color:var(--accent)">پشتیبانی زنده</div>
+    <div style="font-size:12px;color:var(--muted)">آنلاین</div>
+  </div>
+  <div class="messages" id="chatMessages">
+    <div style="font-size:13px;color:var(--muted)">سلام! چه کمکی از من برمیاد؟</div>
+  </div>
+  <div class="input">
+    <input id="chatInput" placeholder="پیام خود را بنویسید..." style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit" />
+    <button id="chatSend" class="btn">ارسال</button>
+  </div>
+</div>
+<button class="chat-toggle" id="chatToggle">💬</button>
+<script src="app.js"></script>
+</body>
+</html>
